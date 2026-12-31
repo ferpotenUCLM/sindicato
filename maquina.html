@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Recreativos</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Echa una uva y juega. Cerrado con llave.">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Londrina+Solid:wght@400;900&display=swap">
+<style>
+html{background:#000}body{margin:0;min-height:100svh;color:#fff;background:#000;font-family:Archivo,"Arial Narrow",Arial,sans-serif}
+#puerta{min-height:100svh;box-sizing:border-box;padding:6vmin;display:grid;align-content:end;gap:3vmin}
+#puerta h1{margin:0;font-size:clamp(56px,17vmin,190px);font-weight:900;font-stretch:70%;line-height:.82;text-transform:uppercase;color:#ffe600}
+#puerta p{margin:0;max-width:26em;font-size:clamp(17px,3vmin,26px);font-weight:700;line-height:1.3}
+#puerta a{color:#ffe600;font-weight:900}
+#puerta i{display:block;height:6px;background:#2b2b2b}#puerta i b{display:block;height:100%;background:#ffe600;transform:scaleX(0);transform-origin:0 0;transition:transform .2s}
+</style>
+</head>
+<body>
+<main id="puerta"><h1>Echando<br>la uva</h1><p id="dice">Dándole un golpe a la máquina.</p><i><b id="ba"></b></i></main>
+<script>
+(async()=>{const $=i=>document.getElementById(i),di=(h,p)=>{let m=$('puerta');if(!m){document.body.innerHTML='<main id="puerta"><h1></h1><p id="dice"></p></main>';m=$('puerta')}m.firstElementChild.innerHTML=h;$('dice').textContent=p;const i=m.querySelector('i');i&&i.remove();const a=document.createElement('a');a.href='./?sotano'+(k?'#'+k:'');a.textContent='Volver al sótano';m.append(a)};
+let k=location.hash.slice(1);if(!/^[\w-]{22}$/.test(k))k='';try{if(k)localStorage.setItem('sindicato-llave',k);else k=localStorage.getItem('sindicato-llave')||''}catch(e){}
+if(!/^[\w-]{22}$/.test(k)){k='';return di('Club<br>privado','Estos recreativos son de socios. Entra con el enlace del grupo de WhatsApp, entero.')}
+const id=(/^\?([a-z]{3,12})/.exec(location.search)||[])[1];if(!id)return di('Falta<br>la máquina','No has dicho a cuál quieres jugar.');
+window.LLAVE=k;const b=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),ll=await crypto.subtle.importKey('raw',b,'AES-GCM',false,['decrypt']);
+window.CARGA=async(n,av)=>{let d;for(let i=0;;i++){try{const r=await fetch('d/'+n+'.bin');if(!r.ok)throw 0;const tot=+r.headers.get('content-length');if(av&&r.body&&tot){const R=r.body.getReader(),p=[];let o=0;for(;;){const{done,value}=await R.read();if(done)break;p.push(value);o+=value.length;av(Math.min(1,o/tot))}d=await new Blob(p).arrayBuffer()}else d=await r.arrayBuffer();break}catch(e){if(i>2)throw Error('no baja '+n);await new Promise(f=>setTimeout(f,500*(i+1)))}}return crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(d,0,12)},ll,new Uint8Array(d,12))};
+// descomprimir: el navegador si sabe, y si no, a mano
+const infla=u=>{let p=10,bb=0,bn=0,o=new Uint8Array(u.length*5),n=0;const B=c=>{while(bn<c){bb|=u[p++]<<bn;bn+=8}const v=bb&((1<<c)-1);bb>>>=c;bn-=c;return v},pon=v=>{if(n===o.length){const q=new Uint8Array(n*2);q.set(o);o=q}o[n++]=v},arbol=L=>{const c=new Uint16Array(16),s=[],f=new Uint16Array(16);for(const l of L)c[l]++;c[0]=0;for(let i=1;i<16;i++)f[i]=f[i-1]+c[i-1];for(let i=0;i<L.length;i++)if(L[i])s[f[L[i]]++]=i;return{c,s}},lee=t=>{let a=0,f=0,i=0;for(let l=1;l<16;l++){a|=B(1);const c=t.c[l];if(a-c<f)return t.s[i+a-f];i+=c;f=f+c<<1;a<<=1}throw 0};
+ const LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],LE=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0],DB=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577],DE=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];let fin;
+ do{fin=B(1);const t=B(2);if(!t){bb=bn=0;const l=u[p]|u[p+1]<<8;p+=4;for(let i=0;i<l;i++)pon(u[p++])}else{let a,d;if(t===1){a=arbol(Array.from({length:288},(_,i)=>i<144?8:i<256?9:i<280?7:8));d=arbol(Array(30).fill(5))}else{const x=B(5)+257,y=B(5)+1,z=B(4)+4,L=Array(19).fill(0);for(let i=0;i<z;i++)L[[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15][i]]=B(3);const h=arbol(L),Q=[];while(Q.length<x+y){const s=lee(h);if(s<16)Q.push(s);else{const r=s===16?Q[Q.length-1]:0;for(let i=s===16?3+B(2):s===17?3+B(3):11+B(7);i--;)Q.push(r)}}a=arbol(Q.slice(0,x));d=arbol(Q.slice(x))}for(let s;(s=lee(a))!==256;){if(s<256)pon(s);else{s-=257;let l=LB[s]+B(LE[s]);const e=lee(d),q=DB[e]+B(DE[e]);while(l--)pon(o[n-q])}}}}while(!fin);return o.subarray(0,n)};
+const abre=async x=>JSON.parse(window.DecompressionStream?await new Response(new Blob([x]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(infla(new Uint8Array(x))));
+const P={m:0,j:0,t:0},va=()=>{const e=$('ba');if(e)e.style.transform=`scaleX(${P.m*.6+P.j*.15+P.t*.25})`};
+try{const tres=new Promise((f,g)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.integrity='sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu';s.crossOrigin='anonymous';s.onload=()=>{P.t=1;va();f()};s.onerror=()=>g(Error('three'));document.head.append(s)});
+ const[m,j]=await Promise.all([CARGA('motor',v=>{P.m=v;va()}),CARGA('j-'+id,v=>{P.j=v;va()}),tres]),M=await abre(m),J=await abre(j),s=document.createElement('style');s.textContent=M.css;document.head.append(s);document.body.innerHTML=M.html;
+ const e=document.createElement('script');e.textContent=M.js+'\n'+J.js+"\n;enciende().catch(e=>{console.error(e);window.NOVA&&NOVA(e)})";window.NOVA=()=>di('No va','La máquina se ha tragado la uva. Recarga y, si sigue igual, dale un golpe y prueba en otro móvil o en el ordenador.');document.body.append(e)}
+catch(e){if(e.name==='OperationError'){try{localStorage.removeItem('sindicato-llave')}catch(_){}return di('Esa llave<br>no abre','Le falta un cacho al enlace. Cópialo entero desde el grupo.')}di('No va',/^no baja j-/.test(e.message)?'Esta máquina aún no ha llegado. El técnico dice que mañana, que es lo que dicen los técnicos.':'No hay conexión, o la ha apagado Emilio para arreglarla. Recarga.')}
+})();
+</script>
+</body>
+</html>
